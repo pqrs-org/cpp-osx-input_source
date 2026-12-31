@@ -19,7 +19,10 @@ void run_nlohmann_json_test() {
       pqrs::osx::input_source::properties properties;
       properties.set_input_source_id("com.apple.keylayout.US")
           .set_localized_name("U.S.")
-          .set_languages(std::vector<std::string>{"en", "af", "asa", "bem"})
+          .set_languages(std::vector<std::string>{"en",
+                                                  "af",
+                                                  "asa",
+                                                  "bem"})
           .set_first_language("en");
 
       nlohmann::json json = properties;
@@ -31,18 +34,29 @@ void run_nlohmann_json_test() {
     // from_json
     {
       auto json = nlohmann::json::object({
-          {"input_source_id", "com.apple.keylayout.US"},
-          {"localized_name", "U.S."},
-          {"input_mode_id", "com.apple.inputmethod.Japanese"},
-          {"languages", nlohmann::json::array({"en", "af", "asa", "bem"})},
-          {"first_language", "en"},
+          {"input_source_id",
+           "com.apple.keylayout.US"},
+          {"localized_name",
+           "U.S."},
+          {"input_mode_id",
+           "com.apple.inputmethod.Japanese"},
+          {"languages",
+           nlohmann::json::array({"en",
+                                  "af",
+                                  "asa",
+                                  "bem"})},
+          {"first_language",
+           "en"},
       });
       auto properties = json.get<pqrs::osx::input_source::properties>();
 
       expect(properties.get_input_source_id() == "com.apple.keylayout.US");
       expect(properties.get_localized_name() == "U.S.");
       expect(properties.get_input_mode_id() == "com.apple.inputmethod.Japanese");
-      expect(properties.get_languages() == std::vector<std::string>{"en", "af", "asa", "bem"});
+      expect(properties.get_languages() == std::vector<std::string>{"en",
+                                                                    "af",
+                                                                    "asa",
+                                                                    "bem"});
       expect(properties.get_first_language() == "en");
     }
 
@@ -74,11 +88,19 @@ void run_nlohmann_json_test() {
 
     try {
       auto json = nlohmann::json::object({
-          {"input-source-id", "com.apple.keylayout.US"},
-          {"localized_name", "U.S."},
-          {"input_mode_id", "com.apple.inputmethod.Japanese"},
-          {"languages", nlohmann::json::array({"en", "af", "asa", "bem"})},
-          {"first_language", "en"},
+          {"input-source-id",
+           "com.apple.keylayout.US"},
+          {"localized_name",
+           "U.S."},
+          {"input_mode_id",
+           "com.apple.inputmethod.Japanese"},
+          {"languages",
+           nlohmann::json::array({"en",
+                                  "af",
+                                  "asa",
+                                  "bem"})},
+          {"first_language",
+           "en"},
       });
       json.get<pqrs::osx::input_source::properties>();
       expect(false);
@@ -92,7 +114,8 @@ void run_nlohmann_json_test() {
 
     try {
       auto json = nlohmann::json::object({
-          {"input_source_id", nlohmann::json()},
+          {"input_source_id",
+           nlohmann::json()},
       });
       json.get<pqrs::osx::input_source::properties>();
       expect(false);
@@ -106,7 +129,8 @@ void run_nlohmann_json_test() {
 
     try {
       auto json = nlohmann::json::object({
-          {"localized_name", nlohmann::json()},
+          {"localized_name",
+           nlohmann::json()},
       });
       json.get<pqrs::osx::input_source::properties>();
       expect(false);
@@ -120,7 +144,8 @@ void run_nlohmann_json_test() {
 
     try {
       auto json = nlohmann::json::object({
-          {"input_mode_id", nlohmann::json()},
+          {"input_mode_id",
+           nlohmann::json()},
       });
       json.get<pqrs::osx::input_source::properties>();
       expect(false);
@@ -134,7 +159,8 @@ void run_nlohmann_json_test() {
 
     try {
       auto json = nlohmann::json::object({
-          {"languages", nlohmann::json()},
+          {"languages",
+           nlohmann::json()},
       });
       json.get<pqrs::osx::input_source::properties>();
       expect(false);
@@ -148,11 +174,12 @@ void run_nlohmann_json_test() {
 
     try {
       auto json = nlohmann::json::object({
-          {"languages", nlohmann::json::array({
-                            "en",
-                            "af",
-                            nlohmann::json(),
-                        })},
+          {"languages",
+           nlohmann::json::array({
+               "en",
+               "af",
+               nlohmann::json(),
+           })},
       });
       json.get<pqrs::osx::input_source::properties>();
       expect(false);
@@ -166,7 +193,8 @@ void run_nlohmann_json_test() {
 
     try {
       auto json = nlohmann::json::object({
-          {"first_language", nlohmann::json()},
+          {"first_language",
+           nlohmann::json()},
       });
       json.get<pqrs::osx::input_source::properties>();
       expect(false);

@@ -28,7 +28,10 @@ int main() {
       pqrs::osx::input_source::properties properties;
       properties.set_input_source_id("com.apple.keylayout.US")
           .set_localized_name("U.S.")
-          .set_languages(std::vector<std::string>{"en", "af", "asa", "bem"})
+          .set_languages(std::vector<std::string>{"en",
+                                                  "af",
+                                                  "asa",
+                                                  "bem"})
           .set_first_language("en");
 
       expect(properties.get_input_source_id() == "com.apple.keylayout.US");
@@ -71,13 +74,21 @@ int main() {
       properties2.set_input_source_id("com.apple.keylayout.US");
       expect(properties1 == properties2);
 
-      properties1.set_languages(std::vector<std::string>{"en", "af", "asa", "bem"});
+      properties1.set_languages(std::vector<std::string>{"en",
+                                                         "af",
+                                                         "asa",
+                                                         "bem"});
       expect(properties1 != properties2);
 
-      properties2.set_languages(std::vector<std::string>{"en", "af", "asa"});
+      properties2.set_languages(std::vector<std::string>{"en",
+                                                         "af",
+                                                         "asa"});
       expect(properties1 != properties2);
 
-      properties2.set_languages(std::vector<std::string>{"en", "af", "asa", "bem"});
+      properties2.set_languages(std::vector<std::string>{"en",
+                                                         "af",
+                                                         "asa",
+                                                         "bem"});
       expect(properties1 == properties2);
     }
   };

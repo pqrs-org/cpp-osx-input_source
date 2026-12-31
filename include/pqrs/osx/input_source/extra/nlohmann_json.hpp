@@ -35,37 +35,44 @@ inline void to_json(nlohmann::json& j, const properties& p) {
 inline void from_json(const nlohmann::json& j, properties& p) {
   using namespace std::string_literals;
 
-  json::requires_object(j, "json");
+  json::requires_object(j,
+                        "json");
 
   for (const auto& [key, value] : j.items()) {
     if (key == "input_source_id") {
-      json::requires_string(value, "`"s + key + "`");
+      json::requires_string(value,
+                            "`"s + key + "`");
 
       p.set_input_source_id(value.get<std::string>());
 
     } else if (key == "localized_name") {
-      json::requires_string(value, "`"s + key + "`");
+      json::requires_string(value,
+                            "`"s + key + "`");
 
       p.set_localized_name(value.get<std::string>());
 
     } else if (key == "input_mode_id") {
-      json::requires_string(value, "`"s + key + "`");
+      json::requires_string(value,
+                            "`"s + key + "`");
 
       p.set_input_mode_id(value.get<std::string>());
 
     } else if (key == "languages") {
-      json::requires_array(value, "`"s + key + "`");
+      json::requires_array(value,
+                           "`"s + key + "`");
 
       std::vector<std::string> languages;
       for (const auto& v : value) {
-        json::requires_string(v, "`"s + key + "` entry");
+        json::requires_string(v,
+                              "`"s + key + "` entry");
 
         languages.push_back(v.get<std::string>());
       }
       p.set_languages(languages);
 
     } else if (key == "first_language") {
-      json::requires_string(value, "`"s + key + "`");
+      json::requires_string(value,
+                            "`"s + key + "`");
 
       p.set_first_language(value.get<std::string>());
 

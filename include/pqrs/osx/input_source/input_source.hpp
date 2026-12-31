@@ -38,19 +38,25 @@ namespace pqrs::osx::input_source {
   std::vector<cf::cf_ptr<TISInputSourceRef>> result;
 
   if (auto properties = cf::make_cf_mutable_dictionary()) {
-    CFDictionarySetValue(*properties, kTISPropertyInputSourceIsSelectCapable, kCFBooleanTrue);
-    CFDictionarySetValue(*properties, kTISPropertyInputSourceCategory, kTISCategoryKeyboardInputSource);
+    CFDictionarySetValue(*properties,
+                         kTISPropertyInputSourceIsSelectCapable,
+                         kCFBooleanTrue);
+    CFDictionarySetValue(*properties,
+                         kTISPropertyInputSourceCategory,
+                         kTISCategoryKeyboardInputSource);
 
     __block CFArrayRef input_sources = nullptr;
 
     gcd::dispatch_sync_on_main_queue(^{
-      input_sources = TISCreateInputSourceList(*properties, false);
+      input_sources = TISCreateInputSourceList(*properties,
+                                               false);
     });
 
     if (auto input_sources_ptr = cf::adopt_cf_ptr(input_sources)) {
       auto size = CFArrayGetCount(*input_sources_ptr);
       for (CFIndex i = 0; i < size; ++i) {
-        if (auto s = cf::get_cf_array_value<TISInputSourceRef>(*input_sources_ptr, i)) {
+        if (auto s = cf::get_cf_array_value<TISInputSourceRef>(*input_sources_ptr,
+                                                               i)) {
           result.emplace_back(s);
         }
       }
@@ -82,7 +88,8 @@ inline void set_input_method_keyboard_layout_override(TISInputSourceRef input_so
     __block CFStringRef s = nullptr;
 
     gcd::dispatch_sync_on_main_queue(^{
-      s = static_cast<CFStringRef>(TISGetInputSourceProperty(input_source, key));
+      s = static_cast<CFStringRef>(TISGetInputSourceProperty(input_source,
+                                                             key));
     });
 
     if (s) {
@@ -122,7 +129,8 @@ inline void set_input_method_keyboard_layout_override(TISInputSourceRef input_so
     if (languages) {
       auto size = CFArrayGetCount(languages);
       for (CFIndex i = 0; i < size; ++i) {
-        if (auto s = cf::get_cf_array_value<CFStringRef>(languages, i)) {
+        if (auto s = cf::get_cf_array_value<CFStringRef>(languages,
+                                                         i)) {
           if (auto language = cf::make_string(s)) {
             result.push_back(*language);
           }
